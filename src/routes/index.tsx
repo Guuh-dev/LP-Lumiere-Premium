@@ -494,7 +494,8 @@ function ProceduresSection() {
     <section className="px-4 py-20 mesh-bg relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-pink-950/10 to-transparent pointer-events-none" />
 
-              className={`card-hover transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98] relative rounded-3xl border ${p.border} glass overflow-hidden group h-full`}
+      <Reveal>
+        <div className="text-center mb-14 relative z-10">
           <span className="text-[0.7rem] tracking-[0.3em] uppercase text-pink-300/80 font-semibold font-hero block mb-3">
             Procedimentos em Destaque
           </span>
@@ -513,7 +514,7 @@ function ProceduresSection() {
         {procedures.map((p, i) => (
           <Reveal key={p.id} delay={i * 120}>
             <div
-              className={`card-hover relative rounded-3xl border ${p.border} glass overflow-hidden group h-full`}
+              className={`card-hover transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98] relative rounded-3xl border ${p.border} glass overflow-hidden group h-full`}
             >
               <div
                 className={`absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br ${p.accent}`}
