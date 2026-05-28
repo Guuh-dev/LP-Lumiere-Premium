@@ -494,8 +494,7 @@ function ProceduresSection() {
     <section className="px-4 py-20 mesh-bg relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-pink-950/10 to-transparent pointer-events-none" />
 
-      <Reveal>
-        <div className="text-center mb-14 relative z-10">
+              className={`card-hover transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98] relative rounded-3xl border ${p.border} glass overflow-hidden group h-full`}
           <span className="text-[0.7rem] tracking-[0.3em] uppercase text-pink-300/80 font-semibold font-hero block mb-3">
             Procedimentos em Destaque
           </span>
@@ -626,7 +625,7 @@ function TrustSection() {
       <div className="flex flex-col gap-4 max-w-lg mx-auto">
         {items.map((item, i) => (
           <Reveal key={i} delay={i * 120}>
-            <div className="card-hover flex items-start gap-4 glass border border-white/10 rounded-2xl p-5">
+            <div className="card-hover transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98] flex items-start gap-4 glass border border-white/10 rounded-2xl p-5">
               <div
                 className="text-3xl flex-shrink-0 float-anim"
                 style={{ animationDelay: `${i * 0.7}s` }}
@@ -687,7 +686,7 @@ function TestimonialsSection() {
       <div className="flex flex-col gap-4 max-w-lg mx-auto">
         {testimonials.map((t, i) => (
           <Reveal key={i} delay={i * 120}>
-            <div className="card-hover glass border border-pink-500/20 rounded-3xl p-6">
+            <div className="card-hover transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98] glass border border-pink-500/20 rounded-3xl p-6">
               <div className="flex items-center gap-1 mb-3">
                 {Array.from({ length: 5 }).map((_, j) => (
                   <span key={j} className="text-amber-400 text-sm">
@@ -785,7 +784,7 @@ function WhatsAppFloat() {
       href={wppLink("Olá! Quero agendar minha avaliação na Lumière.")}
       target="_blank"
       rel="noopener noreferrer"
-      className="wpp-glow fixed bottom-5 right-5 z-50 w-16 h-16 rounded-full flex items-center justify-center text-white"
+      className="wpp-glow soft-pulse fixed bottom-5 right-5 z-50 w-16 h-16 rounded-full flex items-center justify-center text-white"
       style={{ background: "linear-gradient(135deg, #22c55e, #16a34a)" }}
       aria-label="Falar no WhatsApp"
     >
