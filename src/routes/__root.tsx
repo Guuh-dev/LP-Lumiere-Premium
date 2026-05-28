@@ -72,14 +72,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "Lumière | Estética Avançada & Bem-Estar" },
+      { name: "description", content: "Sinta a exclusividade de um atendimento personalizado. Realce sua beleza natural com nossos procedimentos de elite e alta tecnologia. Agende sua avaliação." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "Lumière | Estética Avançada & Bem-Estar" },
+      { property: "og:description", content: "Sinta a exclusividade de um atendimento personalizado. Realce sua beleza natural com nossos procedimentos de elite e alta tecnologia. Agende sua avaliação." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Lumière | Estética Avançada & Bem-Estar" },
+      { name: "twitter:description", content: "Sinta a exclusividade de um atendimento personalizado. Realce sua beleza natural com nossos procedimentos de elite e alta tecnologia. Agende sua avaliação." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8095af65-dcab-46e0-9ea9-fe1d10024db7/id-preview-a0e91e94--270a24f4-6421-4260-8ddb-4010e797bd2e.lovable.app-1780011999226.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8095af65-dcab-46e0-9ea9-fe1d10024db7/id-preview-a0e91e94--270a24f4-6421-4260-8ddb-4010e797bd2e.lovable.app-1780011999226.png" },
     ],
     links: [
       {
