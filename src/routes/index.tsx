@@ -319,7 +319,6 @@ function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
-  return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled ? "py-2" : "py-4"
@@ -362,7 +361,7 @@ function Nav() {
       </div>
     </header>
   );
-  );
+}
 }
 
 function MarqueeBand({ reverse = false }: { reverse?: boolean }) {
@@ -442,22 +441,13 @@ function HeroSection() {
             href={wppLink("Quero agendar minha avaliação gratuita!")}
             target="_blank"
             rel="noopener noreferrer"
-            className="cta-glow relative rounded-full px-9 py-5 text-white font-hero font-bold text-base tracking-[0.2em] overflow-hidden group gradient-anim"
-            style={{
-              background:
-                "linear-gradient(135deg, #ec4899 0%, #d946ef 35%, #a855f7 70%, #ec4899 100%)",
-              backgroundSize: "200% 200%",
-            }}
-          <a
-            href={wppLink("Quero agendar minha avaliação gratuita!")}
-            target="_blank"
-            rel="noopener noreferrer"
             className="cta-glow relative rounded-full px-7 sm:px-9 py-5 text-white font-hero font-bold text-sm sm:text-base tracking-[0.18em] overflow-hidden group gradient-anim"
             style={{
               background:
                 "linear-gradient(135deg, #ec4899 0%, #d946ef 35%, #a855f7 70%, #ec4899 100%)",
               backgroundSize: "200% 200%",
             }}
+          >
           >
             <span className="relative z-10 flex items-center gap-3">
               RESERVAR HORÁRIO EXCLUSIVO
