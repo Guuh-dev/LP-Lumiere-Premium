@@ -122,6 +122,10 @@ function GlobalStyles() {
         0%, 100% { box-shadow: 0 0 22px rgba(34,197,94,0.55), 0 0 60px rgba(34,197,94,0.22); }
         50%      { box-shadow: 0 0 38px rgba(34,197,94,0.85), 0 0 90px rgba(34,197,94,0.35); }
       }
+      @keyframes softPulse {
+        0%, 100% { transform: scale(1); }
+        50%      { transform: scale(1.06); }
+      }
       @keyframes shimmer {
         0%   { background-position: -200% center; }
         100% { background-position: 200% center; }
@@ -165,7 +169,10 @@ function GlobalStyles() {
       }
 
       .cta-glow { animation: glowPulse 2.6s ease-in-out infinite; }
+      .cta-glow { animation: glowPulse 2.6s ease-in-out infinite; }
       .wpp-glow { animation: glowGreen 2s ease-in-out infinite; }
+      .soft-pulse { animation: softPulse 3s ease-in-out infinite; }
+      .float-anim { animation: float 5s ease-in-out infinite; }
       .float-anim { animation: float 5s ease-in-out infinite; }
       .spin-slow { animation: spinSlow 26s linear infinite; }
       .orb-drift { animation: orbDrift 14s ease-in-out infinite; }
@@ -215,8 +222,21 @@ function GlobalStyles() {
         transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, border-color .45s ease;
       }
       .card-hover:hover {
-        transform: translateY(-10px) scale(1.02);
+        transform: translateY(-10px) scale(1.03);
         box-shadow: 0 30px 60px -20px rgba(236,72,153,0.35), 0 0 40px -10px rgba(168,85,247,0.3);
+      }
+      .card-hover:active {
+        transform: translateY(-4px) scale(0.98);
+      }
+
+      .touch-scale {
+        transition: transform .3s cubic-bezier(.2,.8,.2,1);
+      }
+      .touch-scale:hover, .touch-scale:active {
+        transform: scale(1.03);
+      }
+      .touch-scale:active {
+        transform: scale(0.97);
       }
 
       .reveal {
@@ -299,18 +319,18 @@ function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
+  return (
     <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
-        scrolled ? "py-3" : "py-5"
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+        scrolled ? "py-2" : "py-4"
       }`}
     >
       <div
-        className={`mx-auto max-w-6xl px-5 flex items-center justify-between ${
+        className={`mx-auto max-w-6xl px-4 sm:px-5 flex items-center justify-between transition-all duration-500 ${
           scrolled
-            ? "glass border border-white/10 rounded-full mx-4 sm:mx-auto shadow-[0_10px_40px_-15px_rgba(236,72,153,0.4)]"
-            : ""
-        } transition-all duration-500`}
-        style={scrolled ? { paddingTop: 10, paddingBottom: 10 } : undefined}
+            ? "glass border border-white/10 rounded-full mx-3 sm:mx-auto shadow-[0_10px_40px_-15px_rgba(236,72,153,0.4)] backdrop-blur-xl bg-[#050308]/70 py-2.5 px-5"
+            : "bg-[#050308]/30 backdrop-blur-md py-3 px-5 rounded-full mx-3 sm:mx-auto border border-white/5"
+        }`}
       >
         <div className="flex items-center gap-2">
           <div className="relative w-8 h-8">
@@ -327,7 +347,7 @@ function Nav() {
           href={wppLink("Olá! Quero agendar minha avaliação na Lumière.")}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden sm:inline-flex items-center gap-2 text-xs font-hero font-bold uppercase tracking-widest text-white px-4 py-2 rounded-full bg-gradient-to-r from-pink-500 to-fuchsia-600 hover:from-pink-400 hover:to-fuchsia-500 transition-all"
+          className="hidden sm:inline-flex items-center gap-2 text-xs font-hero font-bold uppercase tracking-widest text-white px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-fuchsia-600 hover:from-pink-400 hover:to-fuchsia-500 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-pink-500/25"
         >
           Agendar ✦
         </a>
@@ -335,12 +355,13 @@ function Nav() {
           href={wppLink("Olá! Quero agendar minha avaliação na Lumière.")}
           target="_blank"
           rel="noopener noreferrer"
-          className="sm:hidden text-[0.65rem] font-hero font-bold uppercase tracking-widest text-pink-300"
+          className="sm:hidden text-[0.65rem] font-hero font-bold uppercase tracking-widest text-pink-300 bg-white/5 border border-pink-500/20 rounded-full px-3 py-1.5 backdrop-blur-sm active:scale-95 transition-transform"
         >
           Agendar →
         </a>
       </div>
     </header>
+  );
   );
 }
 
@@ -427,9 +448,19 @@ function HeroSection() {
                 "linear-gradient(135deg, #ec4899 0%, #d946ef 35%, #a855f7 70%, #ec4899 100%)",
               backgroundSize: "200% 200%",
             }}
+          <a
+            href={wppLink("Quero agendar minha avaliação gratuita!")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cta-glow relative rounded-full px-7 sm:px-9 py-5 text-white font-hero font-bold text-sm sm:text-base tracking-[0.18em] overflow-hidden group gradient-anim"
+            style={{
+              background:
+                "linear-gradient(135deg, #ec4899 0%, #d946ef 35%, #a855f7 70%, #ec4899 100%)",
+              backgroundSize: "200% 200%",
+            }}
           >
             <span className="relative z-10 flex items-center gap-3">
-              AGENDAR AVALIAÇÃO
+              RESERVAR HORÁRIO EXCLUSIVO
               <span className="text-lg transition-transform group-hover:translate-x-1">
                 →
               </span>
