@@ -362,7 +362,6 @@ function Nav() {
     </header>
   );
 }
-}
 
 function MarqueeBand({ reverse = false }: { reverse?: boolean }) {
   const items = [...MARQUEE_TEXT, ...MARQUEE_TEXT, ...MARQUEE_TEXT];
@@ -447,7 +446,6 @@ function HeroSection() {
                 "linear-gradient(135deg, #ec4899 0%, #d946ef 35%, #a855f7 70%, #ec4899 100%)",
               backgroundSize: "200% 200%",
             }}
-          >
           >
             <span className="relative z-10 flex items-center gap-3">
               RESERVAR HORÁRIO EXCLUSIVO
